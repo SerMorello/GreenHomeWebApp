@@ -13,13 +13,11 @@ public class HomeController : Controller
         _logger = logger;
     }
 
-    public string Index()
+
+    public string Index(int id)
     {
-        Plant[] plants = {
-            new Plant { Id = 1, Name = "1", Price = 1, Description = "1" },
-            new Plant { Id = 2, Name = "2", Price = 2, Description = "2" },
-         new Plant { Id = 3, Name = "3", Price = 3, Description = "3" }
-        };
+        Plant[] plants = Plant.GetPlant();
+
         string plantsList = $@"
 {plants[0].Id}
 {plants[0].Name}
@@ -33,6 +31,7 @@ public class HomeController : Controller
 {plants[2].Name}
 {plants[2].Price}
 ";
+
         return plantsList;
     }
 
