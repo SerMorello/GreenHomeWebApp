@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using GreenHomeWebApp.Models;
+using GreenHomeWebApp;
 
 namespace GreenHomeWebApp.Controllers;
 
@@ -13,26 +14,15 @@ public class HomeController : Controller
         _logger = logger;
     }
 
-
     public string Index(int id)
     {
-        Plant[] plants = Plant.GetPlant();
+        string result="";
 
-        string plantsList = $@"
-{plants[0].Id}
-{plants[0].Name}
-{plants[0].Price}
-
-{plants[1].Id}
-{plants[1].Name}
-{plants[1].Price}
-
-{plants[2].Id}
-{plants[2].Name}
-{plants[2].Price}
-";
-
-        return plantsList;
+        foreach (var product in PorductRepository.products)
+        {
+            result += $"{product}\n\n";
+        }
+        return result;
     }
 
     public IActionResult Privacy()

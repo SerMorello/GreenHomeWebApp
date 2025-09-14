@@ -5,37 +5,16 @@ namespace GreenHomeWebApp.Controllers
 {
     public class ProductController : Controller
     {
-        public string Index(int id)
+        public string Index(Guid id)
         {
-            Plant[] plants = Plant.GetPlant();
+            Product productSearch = PorductRepository.GetProductById(id);
 
-            string plantsList = "ошибка";
+            if (productSearch != null)
+            {
+                return productSearch.ToString() + "\n" + productSearch.Description;
+            }
 
-            if (id == 1)
-            {
-                plantsList = $@"
-{plants[0].Id}
-{plants[0].Name}
-{plants[0].Price}
-{plants[0].Description}";
+                return "такого продукта нет!";
             }
-            if (id == 2)
-            {
-                plantsList = $@"
-{plants[1].Id}
-{plants[1].Name}
-{plants[1].Price}
-{plants[1].Description}";
-            }
-            if (id == 3)
-            {
-                plantsList = $@"
-{plants[2].Id}
-{plants[2].Name}
-{plants[2].Price}
-{plants[2].Description}";
-            }
-            return plantsList;
         }
     }
-}
